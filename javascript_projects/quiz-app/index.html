@@ -1,0 +1,204 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Quiz App</title>
+</head>
+<body>
+
+  <h2>Simple Quiz</h2>
+
+  <div id="quiz"></div>
+
+  <button onclick="nextQuestion()">Next</button>
+
+  <h3 id="result"></h3>
+  <h3 id="previousScore"></h3>
+  <h3 id="highScore"></h3>
+
+<script>
+
+const questions = [
+  {
+    question: "What is 2 + 2?",
+    options: ["3", "4", "5", "6"],
+    correct: "4"
+  },
+  {
+    question: "Capital of India?",
+    options: ["Mumbai", "Delhi", "Kolkata", "Chennai"],
+    correct: "Delhi"
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+
+function loadQuestion() {
+  let q = questions[currentIndex];
+
+  let html = "<h3>" + q.question + "</h3>";
+
+  q.options.forEach(option => {
+    html += `
+      <label>
+        <input type="radio" name="option" value="${option}">
+        ${option}
+      </label><br>
+    `;
+  });
+
+  document.getElementById("quiz").innerHTML = html;
+}
+
+function nextQuestion() {
+  let selected = document.querySelector('input[name="option"]:checked');
+
+  if (!selected) {
+    alert("Please select an answer");
+    return;
+  }
+
+  if (selected.value === questions[currentIndex].correct) {
+    score++;
+  }
+
+  currentIndex++;
+
+  if (currentIndex < questions.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("quiz").innerHTML = "";
+  document.getElementById("result").innerText = 
+    "Your Score: " + score;
+
+  // Save score
+  localStorage.setItem("quizScore", score);
+
+  // High Score Logic
+  let highScore = localStorage.getItem("highScore");
+
+  if (!highScore || score > highScore) {
+    localStorage.setItem("highScore", score);
+    highScore = score;
+  }
+
+  document.getElementById("highScore").innerText =
+    "High Score: " + highScore;
+}
+
+// Show previous score on load
+window.onload = function () {
+  loadQuestion();
+
+  let oldScore = localStorage.getItem("quizScore");
+  let highScore = localStorage.getItem("highScore");
+
+  if (oldScore) {
+    document.getElementById("previousScore").innerText =
+      "Previous Score: " + oldScore;
+  }
+
+  if (highScore) {
+    document.getElementById("highScore").innerText =
+      "High Score: " + highScore;
+  }
+};
+
+</script>
+
+</body>
+</html> -->
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Quiz App</title>
+</head>
+<body>
+
+  <h2>Simple Quiz</h2>
+
+  <div id="quiz"></div>
+
+  <button onclick="nextQuestion()">Next</button>
+
+  <h3 id="result"></h3>
+
+<script>
+
+const questions = [
+  {
+    question: "What is 2 + 2?",
+    options: ["3", "4", "5", "6"],
+    correct: "4"
+  },
+  {
+    question: "Capital of India?",
+    options: ["Mumbai", "Delhi", "Kolkata", "Chennai"],
+    correct: "Delhi"
+  }
+];
+
+let currentIndex = 0;
+let score = 0;
+
+function loadQuestion() {
+  let q = questions[currentIndex];
+
+  let html = "<h3>" + q.question + "</h3>";
+
+  q.options.forEach(option => {
+    html += `
+      <label>
+        <input type="radio" name="option" value="${option}">
+        ${option}
+      </label><br>
+    `;
+  });
+
+  document.getElementById("quiz").innerHTML = html;
+}
+
+function nextQuestion() {
+  let selected = document.querySelector('input[name="option"]:checked');
+
+  if (!selected) {
+    alert("Please select an answer");
+    return;
+  }
+
+  if (selected.value === questions[currentIndex].correct) {
+    score++;
+  }
+
+  currentIndex++;
+
+  if (currentIndex < questions.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById("quiz").innerHTML = "";
+  document.getElementById("result").innerText = 
+    "Your Final Score: " + score;
+}
+
+// First question load
+loadQuestion();
+
+</script>
+
+</body>
+</html>

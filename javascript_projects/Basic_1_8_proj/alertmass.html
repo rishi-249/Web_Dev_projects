@@ -1,0 +1,378 @@
+
+<!-- 8.project Guess Number Game  -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f2f2;
+    text-align: center;
+    margin: 200px;
+  }
+  input {
+    padding: 8px;
+    font-size: 16px;
+    width: 120px;
+  }
+  button {
+    padding: 8px 15px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  #result {
+    margin: 20px;
+    font-size: 20px;
+    font-weight: bold;
+  }
+</style>
+<body>
+  <h2>Number Guessing Game</h2>
+  <p>Guess number between <b>1 To 10</b></p>
+
+  <input type="number" id="guess">
+  <button id="checkbtn">Check</button>
+  <p id="result"></p>
+</body>
+<script>
+  const secretNumber = Math.floor(Math.random() * 10) + 1;
+
+  const checkbtn = document.getElementById("checkbtn");
+  const guess = document.getElementById("guess");
+  const result = document.getElementById("result")
+
+  checkbtn.addEventListener("click", function () {
+    let guessnum = Number(guess.value);
+
+    if (guess.value === "") {
+      result.innerHTML = "❌ Please enter a number";
+    } else if (guessnum === secretNumber) {
+      result.innerHTML = "🎉 Correct! You guessed right";
+    } else if (guessnum > secretNumber) {
+      result.innerHTML = "📈 Too High! Try smaller number";
+    } else {
+      result.innerHTML = "📉 Too Low! Try bigger number";
+    }
+  })
+</script>
+</html> -->
+
+
+
+<!-- 7.project Digital clock -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body {
+      display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-size: 40px;
+    font-family: Arial;
+    background: #000000;
+    color: #0f0;
+    }
+  </style>
+</head>
+<body>
+  <div id="clock">00:00:00</div>
+  
+</body>
+<script>
+  function updateclock(){
+    const now = new date();
+    let hours = now.getHours();
+    let minutes = now.getMinutes();
+    let seconds = now.getSeconds();
+
+    if(hours < 10) hours = "0" + hours;
+    if(minutes < 10) minutes = "0" + minutes;
+    if(seconds < 10) seconds = "0" + seconds
+
+    document.getElementById("clock").innerText = 
+    hours + ":" + minutes + ":" + seconds; 
+
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>
+</html> -->
+
+
+<!-- 6.project form validatioin  -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<style>
+  .success {
+    color: green;
+  }
+
+  .error {
+    color: red;
+  }
+</style>
+
+<body>
+  <h2>FeedBack Form</h2>
+  <input type="text" id="name" placeholder="Enter your Name">;<br><br>
+  <input type="number" id="age" placeholder="Enter your Age">;<br><br>
+  <input type="text" id="email" placeholder="Enter your Email">;<br><br>
+  <input type="text" id="address" placeholder="Enter your Address">;<br><br>
+  <input type="text" id="massage" placeholder="Enter your Massage">;<br><br>
+
+  <select id="feedback">
+    <option value="">Select Feedback</option>
+    <option value="good">Good</option>
+    <option value="average">Average</option>
+    <option value="bad">Bad</option>
+  </select>
+  <br><br>
+  <button id="submitbtn">Submit</button>
+  <p id="result"></p>
+
+</body>
+<script>
+  const submitbtn = document.getElementById("submitbtn");
+  const result = document.getElementById("result");
+
+  submitbtn.addEventListener("click", function () {
+    const name = document.getElementById("name").value;
+    const age = document.getElementById("age").value;
+    const email = document.getElementById("email").value;
+    const address = document.getElementById("address").value;
+    const massage = document.getElementById("massage").value;
+    const feedback = document.getElementById("feedback").value;
+
+    result.innerHTML = "";
+    result.className = "";
+    if (name === "") {
+      result.innerHTML = "❌ name is required";
+      result.className = "error";
+      return;
+    }
+    if (age === "") {
+      result.innerHTML = "❌ age is required";
+      result.className = "error";
+      return;
+    }
+    if (email === "") {
+      result.innerHTML = "❌ email is required";
+      result.className = "error";
+      return;
+    }
+    if (address === "") {
+      result.innerHTML = "❌ address is required";
+      result.className = "error";
+      return;
+    }
+    if (massage === "") {
+      result.innerHTML = "❌ massage is required";
+      result.className = "error";
+      return;
+    }
+    if (feedback === "") {
+      result.innerHTML = "❌ feedback is required";
+      result.className = "error";
+      return;
+    }
+    result.innerHTML = "✅ form submitted successfully";
+    result.className = "success";
+  })
+</script>
+</html> -->
+
+
+
+<!-- 5.project  Simple calculator -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <input type="number" id="num1">
+  <input type="number" id="num2">
+  <br><br>
+  <button id="addbtn">+</button>
+  <button id="subbtn">-</button>
+  <button id="mulbtn">*</button>
+  <button id="divbtn">/</button>
+  <br>
+  <p id="result">Result : </p>
+</body>
+<script>
+  const num1 = document.getElementById("num1");
+  const num2 = document.getElementById("num2");
+  const result = document.getElementById("result");
+
+  const addbtn = document.getElementById("addbtn");
+  const subbtn = document.getElementById("subbtn");
+  const mulbtn = document.getElementById("mulbtn");
+  const divbtn = document.getElementById("divbtn");
+
+  addbtn.addEventListener("click", function(){
+    let a = Number(num1.value);
+    let b = Number(num2.value);
+    result.innerHTML = "Result : " + (a+b);
+  })
+  subbtn.addEventListener("click", function(){
+    let a = Number(num1.value);
+    let b = Number(num2.value);
+    result.innerHTML = "Result : " + (a-b);
+  })
+  mulbtn.addEventListener("click", function(){
+    let a = Number(num1.value);
+    let b = Number(num2.value);
+    result.innerHTML = "Result : " + (a*b);
+  })
+  divbtn.addEventListener("click", function(){
+    let a = Number(num1.value);
+    let b = Number(num2.value);
+    if(b === 0){
+      result.innerHTML = "Result : cannot divided by zero";
+    }else{
+      result.innerHTML = "Result : " + (a/b);
+    }
+  });
+</script>
+</html> -->
+
+
+
+
+<!-- 4.project show/hide password -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <input type="password" id="pass">
+  <label>
+    <input type="checkbox" id="showPass"> Show Password
+  </label>
+</body>
+<script>
+  const pass = document.getElementById("pass");
+  const checkbox = document.getElementById("showPass");
+
+  checkbox.addEventListener("click", function(){
+    if(checkbox.checked){
+      pass.type = "text";
+    }else{
+      pass.type = "password";
+    }
+  })
+</script>
+</html> -->
+
+
+
+
+<!--3.project change color  -->
+<!--                                 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <button id="btn">Change color</button>
+</body>
+<script>
+  const btn = document.getElementById("btn");
+  btn.addEventListener("click", function(){
+    let r = Math.floor(Math.random() * 255);
+    let g = Math.floor(Math.random() * 255);
+    let b = Math.floor(Math.random() * 255);
+    document.body.style.background = "rgb(" + r + "," + g + "," + b + ")";
+  })
+</script>
+</html> -->
+
+
+
+<!-- 2.project count plush/minus -->
+
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+
+  <button id="plush">Plush</button>
+  <button id="number">0</button>
+  <button id="minus">Minus</button>
+</body>
+<Script>
+  const plush = document.getElementById("plush");
+  const number = document.getElementById("number");
+  const minus = document.getElementById("minus");
+
+  let count = 0;
+
+  plush.addEventListener("click", function(){
+    count++;
+    number.innerHTML = count;
+  });
+  minus.addEventListener("click", function(){
+    count--;
+    number.innerHTML = count;
+  });
+</Script>
+</html>
+ -->
+
+
+
+<!-- 1. project -> alert massage -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <button id="btn">Click me</button>
+</body>
+<script>
+  const button = document.getElementById("btn");
+
+  button.addEventListener("click", function(){
+    alert("Hello bro!!!");
+  })
+</script>
+</html> -->

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="plush">Plush</button>
+    <p id="number">0</p>
+    <button id="minus">Minus</button>
+</body>
+<script>
+    const plush = document.getElementById("plush");
+    const minus = document.getElementById("minus");
+    const number = document.getElementById("number");
+
+    let count = 0;
+
+    (function(){
+        count = localStorage.getItem("counter");
+        if(count) {
+            count = Number(count);
+        }
+        number.innerHTML = count;
+    })()
+
+    plush.addEventListener("click", ()=>{
+        count++;
+        number.innerHTML = count;
+        localStorage.setItem("counter", count+"");
+    });
+
+    minus.addEventListener("click", ()=>{
+        count--;
+        number.innerHTML = count;
+        localStorage.setItem("counter", count+);
+    });
+
+</script>
+</html>

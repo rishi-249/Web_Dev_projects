@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+  button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.dltBtn {
+  color: red;
+}
+
+.dltBtn:hover {
+  color: darkred;
+}
+
+
+</style>
+
+<body>
+    <h2>📝 Todo List</h2>
+    <input type="text" id="taskInput">
+    <button id="addbtn">Add</button>
+    <ul id="taskList"></ul>
+</body>
+<script>
+    const taskInput = document.getElementById("taskInput");
+    const addbtn = document.getElementById("addbtn");
+    const taskList = document.getElementById("taskList");
+
+    addbtn.addEventListener("click", function () {
+        const task = taskInput.value;
+
+        if (task === "") {
+            alert("Please Enter a Task");
+            return;
+        }
+        // create li 
+        const li = document.createElement("li");
+        li.innerText = task;
+        // create delete
+        const dltbtn = document.createElement("button");
+        
+        dltbtn.innerHTML = `
+            <svg class="dltBtn"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="currentColor">
+            <path d="M17 6H22V8H20V21C20 21.5523 19.5523 22 19 22H5C4.44772 22 4 21.5523 4 21V8H2V6H7V3C7 2.44772 7.44772 2 8 2H16C16.5523 2 17 2.44772 17 3V6ZM18 8H6V20H18V8ZM9 11H11V17H9V11ZM13 11H15V17H13V11ZM9 4V6H15V4H9Z"></path>
+            </svg>
+            `;
+        // delete list
+        dltbtn.addEventListener("click", function () {
+            li.remove();
+        });
+        // add (delete)button to li
+        li.appendChild(dltbtn);
+        // add li to ul(tasklist)
+        taskList.appendChild(li);
+        // clear taskinput for next task
+        taskInput.value = "";
+
+    })
+</script>
+
+</html>
+
+
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>📝 Todo List</h2>
+    <input type="text" id="taskinput" placeholder="Enter Task">
+    <button id="addbtn">Add</button>
+    <ul id="taskList"></ul>
+</body>
+<script>
+    const taskinput = document.getElementById("taskinput");
+    const addbtn = document.getElementById("addbtn");
+    const taskList = document.getElementById("taskList");
+
+    addbtn.addEventListener("click", function(){
+        let task = taskinput.value;
+
+        if(task === ""){
+            alert("Please Enter a task");
+            return;
+        }
+        // creat List element
+        const li = document.createElement("li");
+        li.innerText = task;
+        // creat Delete btn
+        const dltbtn = document.createElement("button");
+        dltbtn.innerText = "❌";
+        // delete task
+        dltbtn.addEventListener("click", function(){
+            li.remove();
+        });
+        // add (delete)btn to li
+        li.appendChild(dltbtn);
+        // add li to ul
+        taskList.appendChild(li);
+        // clear input
+        taskinput.value = "";
+
+    });
+</script>
+</html> -->
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Todo List</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    input {
+      padding: 8px;
+      width: 200px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 8px 12px;
+      font-size: 14px;
+      margin-left: 5px;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      background: #fff;
+      padding: 10px;
+      margin: 8px auto;
+      width: 260px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📝 Todo List</h2>
+
+  <input type="text" id="taskInput" placeholder="Enter task">
+  <button id="addBtn">Add</button>
+
+  <ul id="taskList"></ul>
+
+  <script>
+    // Elements
+    const taskInput = document.getElementById("taskInput");
+    const addBtn = document.getElementById("addBtn");
+    const taskList = document.getElementById("taskList");
+
+    // Add task
+    addBtn.addEventListener("click", function () {
+
+      let task = taskInput.value;
+
+      if (task === "") {
+        alert("Please enter a task");
+        return;
+      }
+
+      // Create li
+      const li = document.createElement("li");
+      li.innerText = task;
+
+      // Create delete button
+      const delBtn = document.createElement("button");
+      delBtn.innerText = "❌";
+
+      // Delete task
+      delBtn.addEventListener("click", function () {
+        li.remove();
+      });
+
+      // Add button to li
+      li.appendChild(delBtn);
+
+      // Add li to ul
+      taskList.appendChild(li);
+
+      // Clear input
+      taskInput.value = "";
+    });
+  </script>
+
+</body>
+</html> -->
+
+
+
+
+
+
+<!-- 
+Structure aisa ban gaya:
+
+<li>
+  Task
+  <button>
+    <svg class="dltBtn"></svg>
+  </button>
+</li> -->
