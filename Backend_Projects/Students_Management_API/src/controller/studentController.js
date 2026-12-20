@@ -251,6 +251,46 @@ const deleteSingleStudent = async (req, res) => {
 
 }
 
+const searchStudentByName = async (req, res) => {
+    try {
+        const { name } = req.query;
+
+        if(!name || !name.trim()){
+            return res.status(400).json({
+                success: false,
+                message: "Please provide student name"
+            });
+        }
+
+        const students = await studentSchema.find({
+            name: {
+                $regex: name.trim(),
+                $options: "i"
+            }
+        });
+
+        if (students.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "No Student Found"
+            })
+        }
+        res.status(200).json({
+            success: true,
+            message: "Students Found Successfully",
+            data: students
+        })
+    } catch (err) {
+        console.log(err.message);
+        res.status(500).json({
+            success: false,
+            message: "Internal Error"
+        });
+    }
+
+}
+
+
 
 module.exports = {
     addStudent,
@@ -258,5 +298,6 @@ module.exports = {
     getSingleData,
     updatedSingleStudentData,
     updateStudentDataByPatch,
-    deleteSingleStudent
+    deleteSingleStudent,
+    searchStudentByName
 };
