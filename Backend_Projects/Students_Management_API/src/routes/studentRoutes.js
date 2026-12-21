@@ -8,14 +8,17 @@ const {
     updatedSingleStudentData,
     updateStudentDataByPatch,
     deleteSingleStudent,
-    searchStudentByName
+    searchStudentByName,
+    filterStudentByCity
 } = require("../controller/studentController");
 
 router.post("/postData", addStudent);
 
 router.get("/", getAllData)
 
-router.get("/search", searchStudentByName);              // special route ko phle rakhte h or uske bad dynamic route ate h special route ex >> "/search", dynamic route ex >> "/:id"
+router.get("/searchByName", searchStudentByName);              // special route ko phle rakhte h or uske bad dynamic route ate h special route ex >> "/search", dynamic route ex >> "/:id"
+
+router.get("/searchByCity", filterStudentByCity)
 
 router.get("/:id", getSingleData)
 

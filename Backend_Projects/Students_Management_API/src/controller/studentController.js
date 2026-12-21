@@ -287,10 +287,49 @@ const searchStudentByName = async (req, res) => {
             message: "Internal Error"
         });
     }
-
 }
 
 
+const filterStudentByCity = async (req, res) => {
+    try{
+        const {city} = req.query;
+        if(!city || !city.trim()) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide city"
+            });
+        }
+
+        const students = await studentSchema.find({
+            city: {
+                $regex:`^${city.trim()}$`,
+                $options: "i"
+            }
+        });
+
+        if(students.length === 0){
+            return res.status(404).json({
+                success: false,
+                message: "Student Not Found"
+            })
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Students Found Successfully",
+            totalStudent: students.length,
+            data: students
+        })
+
+    } catch(err){
+        console.log(err.message);
+        
+        res.status(500).json({
+            success: false,
+            message: "Internal Error"
+        });
+    }
+}
 
 module.exports = {
     addStudent,
@@ -299,5 +338,6 @@ module.exports = {
     updatedSingleStudentData,
     updateStudentDataByPatch,
     deleteSingleStudent,
-    searchStudentByName
+    searchStudentByName,
+    filterStudentByCity
 };
